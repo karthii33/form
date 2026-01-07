@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Validation</title>
+</head>
+<body>
+
+<h2>User Registration</h2>
+
+<form onsubmit="return check()">
+    Name:<br>
+    <input type="text" id="n"><br>
+    <span id="ne"></span><br><br>
+
+    Email:<br>
+    <input type="text" id="e"><br>
+    <span id="ee"></span><br><br>
+
+    Password:<br>
+    <input type="password" id="p"><br>
+    <span id="pe"></span><br><br>
+
+    Phone:<br>
+    <input type="text" id="ph"><br>
+    <span id="phe"></span><br><br>
+
+    Date of Birth:<br>
+    <input type="date" id="d"><br>
+    <span id="de"></span><br><br>
+
+    <button type="submit">Submit</button>
+</form>
+
+<script>
+function check() {
+    var ok = true;
+
+    var n  = document.getElementById("n").value;
+    var e  = document.getElementById("e").value;
+    var p  = document.getElementById("p").value;
+    var ph = document.getElementById("ph").value;
+    var d  = document.getElementById("d").value;
+
+    document.getElementById("ne").innerText  = "";
+    document.getElementById("ee").innerText  = "";
+    document.getElementById("pe").innerText  = "";
+    document.getElementById("phe").innerText = "";
+    document.getElementById("de").innerText  = "";
+
+    if (!/^[A-Za-z ]{3,}$/.test(n)) {
+        document.getElementById("ne").innerText = "Enter valid name";
+        ok = false;
+    }
+
+    if (!/^[^@]+@[^@]+\.[^@]+$/.test(e)) {
+        document.getElementById("ee").innerText = "Enter valid email";
+        ok = false;
+    }
+
+    if (p.length < 8) {
+        document.getElementById("pe").innerText = "Password min 8 chars";
+        ok = false;
+    }
+
+    if (!/^\d{10}$/.test(ph)) {
+        document.getElementById("phe").innerText = "Enter 10 digit phone";
+        ok = false;
+    }
+
+    if (d == "") {
+        document.getElementById("de").innerText = "Select date of birth";
+        ok = false;
+    }
+
+    if (ok) {
+        alert("Form submitted successfully");
+    }
+
+    return ok;
+}
+</script>
+
+</body>
+</html>
